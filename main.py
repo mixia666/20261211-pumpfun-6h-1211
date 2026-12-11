@@ -10,13 +10,13 @@ and never holds a dead curve.
 
 Entry (checked on every batch, from the hello/batch/orders/slot stream).
 A coin becomes buyable when all of these hold:
-  * it first proved a real run-up: its peak price reached at least +60%
+  * it first proved a real run-up: its peak price reached at least +80%
     over its creation price;
   * it then pulled back at least 8% from that peak;
   * it then bounced at least 6% off the dip low, while still at least
-    +15% above its creation price (so the bounce is real, not a dead cat
+    +20% above its creation price (so the bounce is real, not a dead cat
     sliding back to zero);
-  * at least 15 trades, at least 15 SOL of buy volume, buys at least 2x
+  * at least 20 trades, at least 25 SOL of buy volume, buys at least 2x
     sells (buy volume counts only real TradeEvent sol_amounts);
   * real reserves of at least 2.5 SOL, so the 1%-of-reserves size cap
     allows a buy of at least 0.025 SOL;
@@ -51,17 +51,17 @@ import makefun_bot  # noqa: E402
 SOL = makefun_bot.LAMPORTS_PER_SOL
 
 # --- entry filters ---
-RUN_UP_BPS = 6000           # peak must reach creation price * 1.60
+RUN_UP_BPS = 8000           # peak must reach creation price * 1.80
 PULLBACK_BPS = 800          # price must dip >= 8% below the peak
 BOUNCE_BPS = 600            # ... then bounce >= 6% off the dip low
-FLOOR_BPS = 1500            # ... while staying >= creation price * 1.15
-MIN_TRADES = 15
-MIN_BUY_VOLUME = 15 * SOL
+FLOOR_BPS = 2000            # ... while staying >= creation price * 1.20
+MIN_TRADES = 20
+MIN_BUY_VOLUME = 25 * SOL
 MIN_BUY_SELL_NUM = 2        # buy volume >= 2x sell volume
 MIN_BUY_SELL_DEN = 1
 MIN_REAL_SOL = 5 * SOL // 2  # 2.5 SOL of real reserves
 MAX_ENTRY_AGE = 1500        # slots since creation
-STAKE = 3 * SOL // 20       # 0.15 SOL per coin
+STAKE = 3 * SOL // 10       # 0.30 SOL per coin
 MIN_STAKE = SOL // 40       # 0.025 SOL, the round-trip floor
 
 # --- exit ladder ---
